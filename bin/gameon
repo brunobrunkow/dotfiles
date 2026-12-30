@@ -2,10 +2,13 @@
 
 set -e
 
-SCRIPT_PATH="$HOME/Developer/Skripts/gameon.sh"
+# Path to the actual gameon script. Override via GAMEON_SCRIPT if it
+# lives somewhere else on this machine.
+SCRIPT_PATH="${GAMEON_SCRIPT:-$HOME/Developer/Skripts/gameon.sh}"
 
 if [ ! -x "$SCRIPT_PATH" ]; then
   echo "gameon: script not found or not executable at $SCRIPT_PATH" >&2
+  echo "gameon: set GAMEON_SCRIPT to override the path" >&2
   exit 1
 fi
 

@@ -9,8 +9,11 @@ This is a modular Hammerspoon configuration for macOS automation and window mana
 ├── init.lua                    # Main configuration file
 ├── modules/                    # Modular functionality
 │   ├── app-toggle.lua         # Application toggle module
-│   ├── media-controls.lua     # Media control module
-│   └── window-management.lua  # Window positioning module
+│   ├── window-management.lua  # Window positioning module
+│   ├── media-controls.lua     # Volume via mouse buttons
+│   ├── audio-toggle.lua       # Toggle between two audio output devices
+│   ├── url-command.lua        # Run terminal commands with clipboard URL
+│   └── key-forward.lua        # Forward a hotkey to a different keystroke
 └── README.md                  # This file
 ```
 
@@ -39,12 +42,6 @@ Quickly position and resize windows using keyboard shortcuts.
 - `Cmd+Option+N` - Move window to bottom-left quarter
 - `Cmd+Option+M` - Move window to bottom-right quarter
 
-**Vim-style window focus navigation:**
-- `Cmd+Option+K` - Focus window to the left
-- `Cmd+Option+O` - Focus window above
-- `Cmd+Option+L` - Focus window below
-- `Cmd+Option+Ö` - Focus window to the right
-
 **Window swapping:**
 - `Cmd+Option+Shift+K` - Swap focused window with left neighbor
 - `Cmd+Option+Shift+O` - Swap focused window with above neighbor
@@ -55,16 +52,45 @@ Quickly position and resize windows using keyboard shortcuts.
 - `Cmd+Option+Ctrl+Left Arrow` - Move window to left display
 - `Cmd+Option+Ctrl+Right Arrow` - Move window to right display
 
+Note: `window-management.lua` also provides `bindVimFocusHotkeys()` (focus
+navigation on K/O/L/Ö), but it is currently not bound in `init.lua`.
+
 ### Media Controls
 
-Control system volume using mouse buttons.
+Control system volume using mouse buttons (native macOS volume step).
 
 **Volume control:**
-- `Mouse Button 4` (side button) - Increase volume by 5%
-- `Mouse Button 5` (side button) - Decrease volume by 5%
+- `Mouse Button 4` (side button) - Volume down
+- `Mouse Button 5` (side button) - Volume up
 
-### Configuration Reload
+### Audio Output Toggle
 
+Toggle between two audio output devices (speakers / USB audio).
+
+**Bindings:**
+- `Cmd+Shift+A` - Toggle between "MacBook Air-Lautsprecher" and "KT USB Audio"
+
+### URL Commands
+
+Run a terminal command in Ghostty with the clipboard contents as argument.
+Used for yt-dlp downloads (requires `yt-dlp` + `ffmpeg` via Homebrew).
+
+**Bindings:**
+- `Cmd+Shift+U` - Download audio from clipboard URL (m4a/AAC 192k, into `~/Downloads`)
+- `Cmd+Shift+V` - Download video from clipboard URL (into `~/Downloads`)
+
+### Key Forwarding
+
+Forward a hotkey to a different keystroke, for applications that refuse a
+key combination (e.g. Firefox records the character "@" instead of the
+physical key on a German layout).
+
+**Bindings:**
+- `Cmd+Option+L` - Forwards `Cmd+Ctrl+L` to Firefox only (used by the EAG extension)
+
+### System Hotkeys
+
+- `Ctrl+Option+Cmd+B` - Sleep Mac
 - `Cmd+Option+Shift+R` - Reload Hammerspoon configuration
 
 ## Usage
@@ -151,9 +177,9 @@ Provides window positioning, resizing, and focus navigation functionality.
 - `swapWindowRight()` - Swaps focused window with right neighbor
 - `moveToLeftDisplay()` - Moves focused window to the display on the left (west)
 - `moveToRightDisplay()` - Moves focused window to the display on the right (east)
-- `bindHotkeys(modifiers)` - Binds all window management functions to arrow keys
+- `bindHotkeys(modifiers)` - Binds window positioning to arrow keys
 - `bindQuarterScreenHotkeys(modifiers)` - Binds quarter-screen positioning to U/I/N/M keys
-- `bindVimFocusHotkeys(modifiers)` - Binds Vim-style focus navigation to K/O/L/Ö keys
+- `bindVimFocusHotkeys(modifiers)` - Binds Vim-style focus navigation to K/O/L/Ö keys (currently unbound)
 - `bindWindowSwapHotkeys(modifiers)` - Binds window swapping to K/O/L/Ö keys
 - `bindMultiDisplayHotkeys(modifiers)` - Binds multi-display functions to arrow keys
 
@@ -168,9 +194,6 @@ windowMgmt.bindHotkeys({"cmd", "alt"})
 -- Bind quarter-screen hotkeys with Cmd+Option
 windowMgmt.bindQuarterScreenHotkeys({"cmd", "alt"})
 
--- Bind Vim-style focus navigation with Cmd+Option (K/O/L/Ö)
-windowMgmt.bindVimFocusHotkeys({"cmd", "alt"})
-
 -- Bind window swapping with Cmd+Option+Shift (K/O/L/Ö)
 windowMgmt.bindWindowSwapHotkeys({"cmd", "alt", "shift"})
 
@@ -181,18 +204,17 @@ windowMgmt.bindMultiDisplayHotkeys({"cmd", "alt", "ctrl"})
 windowMgmt.moveToLeft()
 windowMgmt.maximize()
 windowMgmt.moveToTopLeft()
-windowMgmt.focusWindowRight()
 windowMgmt.swapWindowLeft()
 windowMgmt.moveToLeftDisplay()
 ```
 
 ### media-controls.lua
 
-Provides media control functionality including volume control.
+Provides volume control via mouse buttons.
 
 **Functions:**
-- `volumeUp()` - Increases system volume by 5%
-- `volumeDown()` - Decreases system volume by 5%
+- `volumeUp()` - Increases system volume (native macOS volume step)
+- `volumeDown()` - Decreases system volume (native macOS volume step)
 - `bindMouseButtons()` - Binds mouse buttons 4 and 5 to volume controls
 
 **Example:**
@@ -206,6 +228,57 @@ mediaControls.bindMouseButtons()
 -- Or call volume functions directly
 mediaControls.volumeUp()
 mediaControls.volumeDown()
+```
+
+### audio-toggle.lua
+
+Toggles between two audio output devices.
+
+**Functions:**
+- `toggle(device1, device2)` - Switches the default output device to the other of the two
+- `bindHotkey(modifiers, key, device1, device2)` - Binds a hotkey to the toggle
+
+**Example:**
+
+```lua
+local audioToggle = require("modules.audio-toggle")
+
+audioToggle.bindHotkey({"cmd", "shift"}, "A", "MacBook Air-Lautsprecher", "KT USB Audio")
+```
+
+### url-command.lua
+
+Runs a terminal command in Ghostty with the clipboard contents injected.
+
+**Functions:**
+- `runInGhostty(commandTemplate)` - Opens a new Ghostty tab and runs the command (`%s` = clipboard)
+- `bindHotkey(modifiers, key, commandTemplate)` - Binds a hotkey to the command
+
+**Example:**
+
+```lua
+local urlCommand = require("modules.url-command")
+
+urlCommand.bindHotkey({"cmd", "shift"}, "U", "yt-dlp -x '%s'")
+```
+
+### key-forward.lua
+
+Forwards a hotkey to a different keystroke, optionally only for a specific
+frontmost application and with a delay (so the triggering modifiers are
+released before the forwarded keystroke is sent).
+
+**Functions:**
+- `createForward(targetModifiers, targetKey, appFilter, delay)` - Creates the forward function
+- `bindForward(modifiers, key, targetModifiers, targetKey, appFilter, delay)` - Binds the forward
+
+**Example:**
+
+```lua
+local keyForward = require("modules.key-forward")
+
+-- Cmd+Option+L sends Cmd+Ctrl+L, but only when Firefox is frontmost
+keyForward.bindForward({"cmd", "alt"}, "l", {"cmd", "ctrl"}, "l", "Firefox", 0.1)
 ```
 
 ## Resources

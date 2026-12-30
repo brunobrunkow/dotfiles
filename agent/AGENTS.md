@@ -1,4 +1,6 @@
-# Globale Claude-Code-Anweisungen
+# Globale Agenten-Anweisungen
+
+Gilt für alle KI-Coding-Agenten, die diese Datei lesen (Claude Code, Codex, …).
 
 ## Sprache
 

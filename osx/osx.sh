@@ -4,7 +4,7 @@ set -e  # Exit on error
 set -u  # Exit on undefined variable
 
 print_success() {
-    printf "\e[0;32m  [✔] $1\n\e[0m"
+    printf "\e[0;32m  [✔] %s\e[0m\n" "$1"
 }
 
 if ! command -v defaults >/dev/null 2>&1; then

@@ -4,6 +4,7 @@ set -e  # Exit on error
 set -u  # Exit on undefined variable
 
 DOTFILES_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+. "$DOTFILES_DIR/lib/backup.sh"
 
 echo "💻 Setting up Zsh..."
 
@@ -30,7 +31,7 @@ for font in "Regular" "Bold" "Italic" "Bold%20Italic"; do
     if [ -f "$font_file_clean" ]; then
         echo "    ⚠️  Font $font_file_clean already exists, skipping..."
     else
-        curl -O "https://github.com/romkatv/powerlevel10k-media/raw/master/MesloLGS%20NF%20${font}.ttf"
+        curl -fsSL -O "https://github.com/romkatv/powerlevel10k-media/raw/master/MesloLGS%20NF%20${font}.ttf"
     fi
 done
 echo "  ✅ Fonts downloaded"
@@ -89,6 +90,7 @@ else
 fi
 
 # create symbolic links
+backup_file ~/.zshrc
 if ln -sf "$DOTFILES_DIR/zsh/.zshrc" ~/.zshrc; then
     echo "  ✅ Created symlink for .zshrc"
 else
@@ -103,6 +105,7 @@ else
     exit 1
 fi
 
+backup_file ~/.p10k.zsh
 if ln -sf "$DOTFILES_DIR/zsh/p10k/.p10k.zsh" ~/.p10k.zsh; then
     echo "  ✅ Created symlink for .p10k.zsh"
 else

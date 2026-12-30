@@ -4,15 +4,14 @@ set -e  # Exit on error
 set -u  # Exit on undefined variable
 
 DOTFILES_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+. "$DOTFILES_DIR/lib/backup.sh"
 
 echo "✨ Setting up Hammerspoon..."
 
-# Remove existing symlink, backup a real directory
+# Back up an existing real directory, remove an existing symlink
+backup_file ~/.hammerspoon
 if [ -L ~/.hammerspoon ]; then
     rm ~/.hammerspoon
-elif [ -e ~/.hammerspoon ]; then
-    echo "  ⚠️  Backing up existing ~/.hammerspoon..."
-    mv ~/.hammerspoon ~/.hammerspoon.backup.$(date +%Y%m%d_%H%M%S)
 fi
 
 # Create symlink

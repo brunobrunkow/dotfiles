@@ -1,4 +1,5 @@
 #!/bin/bash
+# Bash (instead of sh) because this script uses `read -p` and `[[ =~ ]]`.
 
 set -e  # Exit on error
 set -u  # Exit on undefined variable

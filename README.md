@@ -4,6 +4,26 @@ A set of tools and environment setups I require for work.
 
 This repo can be cloned to any location — all scripts and symlinks resolve paths relative to the repo itself.
 
+## Repository Structure
+
+```
+├── bootstrap.sh        # Full installation entry point
+├── Makefile            # install / update / backup / clean / ssh
+├── lib/backup.sh       # Shared backup helpers, sourced by all install scripts
+├── agent/              # AI agent configuration
+│   ├── AGENTS.md       #   Generic instructions for all coding agents
+│   ├── agent.sh        #   Install script (symlinks into ~/.claude/)
+│   └── claude/         #   Claude Code specific files (settings, statusline)
+├── brew/               # Homebrew Bundle (Brewfile + install script)
+├── git/                # Git config
+├── ghostty/            # Ghostty terminal config
+├── hammerspoon/        # Hammerspoon automation (modules/)
+├── osx/                # macOS preferences
+├── ssh/                # SSH keys and config
+├── zsh/                # Zsh, Oh My Zsh, Powerlevel10k
+└── bin/                # Personal scripts (on PATH via .zshrc)
+```
+
 ## Installation
 
 To run the full installation:
@@ -23,9 +43,9 @@ sh bootstrap.sh
 ```bash
 make install  # Run full installation
 make update   # Update symlinks only
-make backup   # Backup existing configs
+make backup   # Backup existing configs (copies, originals stay in place)
 make ssh      # Setup SSH keys and config
-make clean    # Remove symlinks
+make clean    # Remove symlinks created by this repo (real files are kept)
 make help     # Show available commands
 ```
 
@@ -85,8 +105,12 @@ everything is installed.
 * Creates Ghostty config directory
 * Symlinks Ghostty configuration to `~/.config/ghostty/config`
 
-### 8. Setup Claude Code
-* Symlinks `CLAUDE.md` and `settings.json` to `~/.claude/`
+### 8. Setup Agent Configuration
+* Symlinks the generic `AGENTS.md` (single source of truth for all AI coding
+  agents) to `~/.claude/CLAUDE.md` — other tools can symlink the same file
+  to their own location (e.g. `~/.codex/AGENTS.md`)
+* Symlinks the Claude Code specific files from `agent/claude/`:
+  `settings.json` and `statusline.sh` to `~/.claude/`
 * Backs up existing configs before symlinking
 
 ### 9. Setup Hammerspoon

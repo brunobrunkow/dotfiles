@@ -25,9 +25,6 @@ source $ZSH/oh-my-zsh.sh
 # Powerlevel10k configuration
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-# Custom scripts
-alias gameon="$DOTFILES_DIR/bin/gameon"
-
 # Git Cheat Sheet
 githelp() {
   cat << 'EOF'

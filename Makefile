@@ -1,5 +1,8 @@
 .PHONY: install update backup clean help ssh
 
+# All paths this repo symlinks into the home directory.
+SYMLINKED_PATHS = $(HOME)/.zshrc $(HOME)/.p10k.zsh $(HOME)/.gitconfig $(HOME)/.gitignore_global $(HOME)/.config/ghostty/config $(HOME)/.claude/CLAUDE.md $(HOME)/.claude/settings.json $(HOME)/.claude/statusline.sh $(HOME)/.hammerspoon
+
 help:
 	@echo "╔═══════════════════════════════════╗"
 	@echo "║  📚 Dotfiles Management Help      ║"
@@ -23,15 +26,12 @@ update:
 	@sh zsh/zsh.sh
 	@sh ghostty/ghostty.sh
 	@sh hammerspoon/hammerspoon.sh
-	@sh claude/claude.sh
+	@sh agent/agent.sh
 	@echo "✅ Symlinks updated!\n"
 
 backup:
 	@echo "💾 Backing up existing configs..."
-	@[ -f ~/.zshrc ] && cp ~/.zshrc ~/.zshrc.backup.$$(date +%Y%m%d_%H%M%S) && echo "  ✅ Backed up ~/.zshrc" || true
-	@[ -f ~/.gitconfig ] && cp ~/.gitconfig ~/.gitconfig.backup.$$(date +%Y%m%d_%H%M%S) && echo "  ✅ Backed up ~/.gitconfig" || true
-	@[ -f ~/.p10k.zsh ] && cp ~/.p10k.zsh ~/.p10k.zsh.backup.$$(date +%Y%m%d_%H%M%S) && echo "  ✅ Backed up ~/.p10k.zsh" || true
-	@[ -f ~/.gitignore_global ] && cp ~/.gitignore_global ~/.gitignore_global.backup.$$(date +%Y%m%d_%H%M%S) && echo "  ✅ Backed up ~/.gitignore_global" || true
+	@. lib/backup.sh; for f in $(SYMLINKED_PATHS); do backup_copy "$$f"; done
 	@echo "✅ Backups created with timestamp!\n"
 
 ssh:
@@ -40,11 +40,13 @@ ssh:
 
 clean:
 	@echo "🧹 Removing symlinks..."
-	@rm -f ~/.zshrc && echo "  ✅ Removed ~/.zshrc" || true
-	@rm -f ~/.p10k.zsh && echo "  ✅ Removed ~/.p10k.zsh" || true
-	@rm -f ~/.gitconfig && echo "  ✅ Removed ~/.gitconfig" || true
-	@rm -f ~/.gitignore_global && echo "  ✅ Removed ~/.gitignore_global" || true
-	@rm -rf ~/.hammerspoon && echo "  ✅ Removed ~/.hammerspoon" || true
-	@rm -f ~/.claude/CLAUDE.md && echo "  ✅ Removed ~/.claude/CLAUDE.md" || true
-	@rm -f ~/.claude/settings.json && echo "  ✅ Removed ~/.claude/settings.json" || true
+	@for f in $(SYMLINKED_PATHS); do \
+		if [ -L "$$f" ] && readlink "$$f" | grep -qF "$(CURDIR)"; then \
+			rm "$$f" && echo "  ✅ Removed $$f"; \
+		elif [ -L "$$f" ]; then \
+			echo "  ⚠️  Skipped $$f (symlink points outside this repo)"; \
+		elif [ -e "$$f" ]; then \
+			echo "  ⚠️  Skipped $$f (not a symlink, leaving it in place)"; \
+		fi; \
+	done
 	@echo "✅ All symlinks removed!\n"
