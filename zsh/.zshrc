@@ -100,12 +100,6 @@ hh() {
   ⌘ ⌥ N                                  Bottom-left quarter
   ⌘ ⌥ M                                  Bottom-right quarter
 
-🎯 FOCUS NAVIGATION (⌘ ⌥ + Key)
-  ⌘ ⌥ K                                  Focus window left
-  ⌘ ⌥ O                                  Focus window above
-  ⌘ ⌥ L                                  Focus window below
-  ⌘ ⌥ Ö                                  Focus window right
-
 🔄 WINDOW SWAP (⌘ ⌥ ⇧ + Key)
   ⌘ ⌥ ⇧ K                                Swap with left neighbor
   ⌘ ⌥ ⇧ O                                Swap with above neighbor

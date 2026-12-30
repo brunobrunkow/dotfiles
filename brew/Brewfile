@@ -30,3 +30,19 @@ cask "spotify"
 cask "visual-studio-code"
 # Xcode version manager
 cask "xcodes-app"
+# Media player
+cask "vlc"
+# Media player and server
+cask "plex"
+# Cloud gaming
+cask "nvidia-geforce-now"
+# Note-taking and knowledge base
+cask "obsidian"
+# Reclaim storage used for Xcode caches
+cask "devcleaner"
+# File sync and collaboration
+cask "nextcloud"
+# Mount servers and cloud storage as disk
+cask "mountain-duck"
+# Download manager
+cask "jdownloader"

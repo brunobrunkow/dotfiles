@@ -31,14 +31,6 @@ local function moveToPosition(xRatio, yRatio, wRatio, hRatio)
     end)
 end
 
---- Generic focus function for directional window focus
--- @param direction string One of: "West", "East", "North", "South"
-local function focusDirection(direction)
-    withWindow(function(win)
-        win["focusWindow" .. direction](win, nil, true, true)
-    end)
-end
-
 --- Generic swap function for swapping windows in a direction
 -- @param direction string One of: "West", "East", "North", "South"
 local function swapDirection(direction)
@@ -89,15 +81,6 @@ function M.center()
 end
 
 --------------------------------------------------------------------------------
--- Focus Navigation
---------------------------------------------------------------------------------
-
-function M.focusWindowLeft()  focusDirection("West") end
-function M.focusWindowRight() focusDirection("East") end
-function M.focusWindowUp()    focusDirection("North") end
-function M.focusWindowDown()  focusDirection("South") end
-
---------------------------------------------------------------------------------
 -- Window Swapping
 --------------------------------------------------------------------------------
 
@@ -129,13 +112,6 @@ function M.bindQuarterScreenHotkeys(modifiers)
     hs.hotkey.bind(modifiers, "i", M.moveToTopRight)
     hs.hotkey.bind(modifiers, "n", M.moveToBottomLeft)
     hs.hotkey.bind(modifiers, "m", M.moveToBottomRight)
-end
-
-function M.bindVimFocusHotkeys(modifiers)
-    hs.hotkey.bind(modifiers, "k", M.focusWindowLeft)
-    hs.hotkey.bind(modifiers, "o", M.focusWindowUp)
-    hs.hotkey.bind(modifiers, "l", M.focusWindowDown)
-    hs.hotkey.bind(modifiers, "ö", M.focusWindowRight)
 end
 
 function M.bindMultiDisplayHotkeys(modifiers)

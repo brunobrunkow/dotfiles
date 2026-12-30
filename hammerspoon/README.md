@@ -52,9 +52,6 @@ Quickly position and resize windows using keyboard shortcuts.
 - `Cmd+Option+Ctrl+Left Arrow` - Move window to left display
 - `Cmd+Option+Ctrl+Right Arrow` - Move window to right display
 
-Note: `window-management.lua` also provides `bindVimFocusHotkeys()` (focus
-navigation on K/O/L/Ö), but it is currently not bound in `init.lua`.
-
 ### Media Controls
 
 Control system volume using mouse buttons (native macOS volume step).
@@ -167,10 +164,6 @@ Provides window positioning, resizing, and focus navigation functionality.
 - `moveToTopRight()` - Moves focused window to top-right quarter of screen
 - `moveToBottomLeft()` - Moves focused window to bottom-left quarter of screen
 - `moveToBottomRight()` - Moves focused window to bottom-right quarter of screen
-- `focusWindowLeft()` - Focuses the window to the left
-- `focusWindowDown()` - Focuses the window below
-- `focusWindowUp()` - Focuses the window above
-- `focusWindowRight()` - Focuses the window to the right
 - `swapWindowLeft()` - Swaps focused window with left neighbor
 - `swapWindowDown()` - Swaps focused window with below neighbor
 - `swapWindowUp()` - Swaps focused window with above neighbor
@@ -179,7 +172,6 @@ Provides window positioning, resizing, and focus navigation functionality.
 - `moveToRightDisplay()` - Moves focused window to the display on the right (east)
 - `bindHotkeys(modifiers)` - Binds window positioning to arrow keys
 - `bindQuarterScreenHotkeys(modifiers)` - Binds quarter-screen positioning to U/I/N/M keys
-- `bindVimFocusHotkeys(modifiers)` - Binds Vim-style focus navigation to K/O/L/Ö keys (currently unbound)
 - `bindWindowSwapHotkeys(modifiers)` - Binds window swapping to K/O/L/Ö keys
 - `bindMultiDisplayHotkeys(modifiers)` - Binds multi-display functions to arrow keys
 

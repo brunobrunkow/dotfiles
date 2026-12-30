@@ -86,6 +86,14 @@ everything is installed.
 * Spotify
 * Visual Studio Code
 * Xcodes
+* VLC
+* Plex
+* GeForce NOW
+* Obsidian
+* DevCleaner
+* Nextcloud
+* Mountain Duck
+* JDownloader
 
 ### 4. Setup Zsh
 * Installs Oh My Zsh
